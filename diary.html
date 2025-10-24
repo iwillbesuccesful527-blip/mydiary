@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My AI Personal Diary</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #a8edea, #fed6e3);
+      text-align: center;
+      padding: 20px;
+    }
+    h1 { color: #333; }
+    textarea {
+      width: 90%;
+      height: 120px;
+      margin-top: 10px;
+      border-radius: 12px;
+      border: 2px solid #888;
+      padding: 10px;
+      font-size: 16px;
+      outline: none;
+    }
+    button {
+      background-color: #6c63ff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background-color: #4b47d6; }
+    #status { margin-top: 15px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>📖 My AI Personal Diary</h1>
+
+  <textarea id="shortNote" placeholder="Apna short routine likho..."></textarea><br />
+  <button onclick="generateDiary()">✨ Generate Diary</button>
+  <button onclick="saveDiary()">💾 Save to Google Sheet</button>
+
+  <p id="status"></p>
+
+  <script>
+    const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyKO0asg_v9oJopW-CQmAvtRnCJ21XXBNCcD4MIkyLJ2ueqjHqYIMnvzLqytDX38YKq_g/exec"; // 👈 yaha apna web app link daalo
+
+    let generatedDiary = "";
+
+    function generateDiary() {
+      const input = document.getElementById("shortNote").value.trim();
+      if (!input) {
+        alert("Pehle kuch likho bhai 😅");
+        return;
+      }
+
+      // Simple AI style expansion (no API)
+      generatedDiary = `Aaj ka din bahut interesting tha. ${input}. 
+      Maine apne din ka har moment enjoy kiya aur kuch naya seekha. 
+      Life ke chhote chhote pal bhi important hote hain, 
+      aur aaj maine unhe mehsoos kiya.`;
+
+      document.getElementById("status").innerText = "🪄 Diary generated! Ab save kar lo.";
+    }
+
+    function saveDiary() {
+      if (!generatedDiary) {
+        alert("Pehle diary generate karo!");
+        return;
+      }
+
+      fetch(GOOGLE_SHEET_WEBAPP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          date: new Date().toLocaleString(),
+          diary: generatedDiary
+        }),
+      });
+
+      document.getElementById("status").innerText = "✅ Saved to Google Sheet!";
+      document.getElementById("shortNote").value = "";
+      generatedDiary = "";
+    }
+  </script>
+</body>
+</html>
